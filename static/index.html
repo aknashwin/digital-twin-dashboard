@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Twin Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div>
+            <h1>⚙️ Digital Twin Dashboard</h1>
+            <div class="subtitle">Industrial Manufacturing Cell — Real-Time Monitoring</div>
+        </div>
+        <div class="connection-status">
+            <div class="status-dot" id="status-dot"></div>
+            <span id="connection-text">CONNECTING...</span>
+        </div>
+    </div>
+
+    <!-- MACHINE STATUS BANNER -->
+    <div class="machine-status-banner">
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <span style="font-size: 0.8rem; color: #7090b0;">MACHINE STATUS</span>
+            <span class="status-badge RUNNING" id="machine-status-badge">RUNNING</span>
+        </div>
+        <div class="metrics">
+            <div class="metric">
+                <div class="value" id="uptime-value">--</div>
+                <div class="label">Uptime</div>
+            </div>
+            <div class="metric">
+                <div class="value" id="units-value">--</div>
+                <div class="label">Units Produced</div>
+            </div>
+            <div class="metric">
+                <div class="value" id="efficiency-value">--</div>
+                <div class="label">Efficiency</div>
+            </div>
+            <div class="metric">
+                <div class="value" id="alerts-value">--</div>
+                <div class="label">Active Alerts</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SENSOR CARDS GRID -->
+    <div class="dashboard-grid">
+
+        <!-- Temperature -->
+        <div class="sensor-card" id="temperature-card">
+            <div class="sensor-header">
+                <span class="sensor-name">🌡️ Temperature</span>
+                <span class="sensor-severity NORMAL" id="temperature-severity">NORMAL</span>
+            </div>
+            <div>
+                <span class="sensor-value" id="temperature-value">--</span>
+                <span class="sensor-unit">°C</span>
+            </div>
+            <div class="sensor-chart">
+                <canvas id="temperature-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Pressure -->
+        <div class="sensor-card" id="pressure-card">
+            <div class="sensor-header">
+                <span class="sensor-name">🔵 Pressure</span>
+                <span class="sensor-severity NORMAL" id="pressure-severity">NORMAL</span>
+            </div>
+            <div>
+                <span class="sensor-value" id="pressure-value">--</span>
+                <span class="sensor-unit">bar</span>
+            </div>
+            <div class="sensor-chart">
+                <canvas id="pressure-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Vibration -->
+        <div class="sensor-card" id="vibration-card">
+            <div class="sensor-header">
+                <span class="sensor-name">📳 Vibration</span>
+                <span class="sensor-severity NORMAL" id="vibration-severity">NORMAL</span>
+            </div>
+            <div>
+                <span class="sensor-value" id="vibration-value">--</span>
+                <span class="sensor-unit">mm/s</span>
+            </div>
+            <div class="sensor-chart">
+                <canvas id="vibration-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Motor Speed -->
+        <div class="sensor-card" id="motor_speed-card">
+            <div class="sensor-header">
+                <span class="sensor-name">⚡ Motor Speed</span>
+                <span class="sensor-severity NORMAL" id="motor_speed-severity">NORMAL</span>
+            </div>
+            <div>
+                <span class="sensor-value" id="motor_speed-value">--</span>
+                <span class="sensor-unit">RPM</span>
+            </div>
+            <div class="sensor-chart">
+                <canvas id="motor_speed-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Power Consumption -->
+        <div class="sensor-card" id="power_consumption-card">
+            <div class="sensor-header">
+                <span class="sensor-name">🔋 Power Consumption</span>
+                <span class="sensor-severity NORMAL" id="power_consumption-severity">NORMAL</span>
+            </div>
+            <div>
+                <span class="sensor-value" id="power_consumption-value">--</span>
+                <span class="sensor-unit">kW</span>
+            </div>
+            <div class="sensor-chart">
+                <canvas id="power_consumption-chart"></canvas>
+            </div>
+        </div>
+
+        <!-- Placeholder for symmetry -->
+        <div class="sensor-card" style="display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center; color: #3a5070;">
+                <div style="font-size: 2rem;">🏭</div>
+                <div style="font-size: 0.75rem; margin-top: 8px; letter-spacing: 1px;">MANUFACTURING CELL A</div>
+                <div style="font-size: 0.65rem; margin-top: 4px;">Digital Twin v1.0</div>
+            </div>
+        </div>
+
+        <!-- ALERTS PANEL -->
+        <div class="alerts-panel">
+            <h3>⚠️ Alert Log</h3>
+            <div class="alert-list" id="alert-list">
+                <div class="no-alerts">✅ All systems operating normally</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        Digital Twin Dashboard — Ashwin Nair |
+        github.com/aknashwin/digital-twin-dashboard
+    </div>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>
